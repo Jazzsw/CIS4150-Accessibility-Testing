@@ -14,6 +14,7 @@
         <div class="preview-area">
           <div>
             <div><div style="display:flex; flex-direction:column;"><p style="order:2; margin:4px 0;">Step 2: Review and confirm</p><p style="order:1; margin:4px 0;">Step 1: Enter your details</p></div></div>
+            <div><code>&lt;p style="order:2"&gt;Step 2: Review and confirm&lt;/p&gt;<br>&lt;p style="order:1"&gt;Step 1: Enter your details&lt;/p&gt;</code></div>
           </div>
         </div>
       </div>
@@ -24,6 +25,7 @@
         <div class="preview-area">
           <div>
             <div><div style="display:flex; flex-direction:column;"><p style="margin:4px 0;">Step 1: Enter your details</p><p style="margin:4px 0;">Step 2: Review and confirm</p></div></div>
+            <div><code>&lt;p style="order:1"&gt;Step 1: Enter your details&lt;/p&gt;<br>&lt;p style="order:2"&gt;Step 2: Review and confirm&lt;/p&gt;</code></div>
           </div>
         </div>
       </div>

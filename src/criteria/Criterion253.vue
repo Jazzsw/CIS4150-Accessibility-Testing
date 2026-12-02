@@ -14,6 +14,7 @@
         <div class="preview-area">
           <div>
             <div><button type="button" aria-label="Find">Search</button></div>
+            <div><code>&lt;button type="button" aria-label="Find"&gt;Search&lt;/button&gt;</code></div>
           </div>
         </div>
       </div>
@@ -24,6 +25,7 @@
         <div class="preview-area">
           <div>
             <div ><button type="button" aria-label="Search">Search</button></div>
+            <div><code>&lt;button type="button" aria-label="Search"&gt;Search&lt;/button&gt;</code></div>
           </div>
         </div>
       </div>

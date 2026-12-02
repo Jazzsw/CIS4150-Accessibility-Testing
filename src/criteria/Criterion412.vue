@@ -16,6 +16,7 @@
             <div>
               <input id="failing-newsletter" v-model="failingSubscribed" type="checkbox" />
               <span>Subscribe to newsletter</span>
+              <div><code>&lt;input id="failing-newsletter" v-model="failingSubscribed" type="checkbox" /&gt;<br>&lt;span&gt;Subscribe to newsletter&lt;/span&gt;</code></div>
             </div>
           </div>
         </div>
@@ -32,6 +33,7 @@
                 Subscribe to newsletter
               </label>
             </div>
+            <div><code>&lt;label for="passing-newsletter"&gt;<br>  &lt;input id="passing-newsletter" v-model="passingSubscribed" type="checkbox" /&gt;  Subscribe to newsletter&lt;/label&gt;</code></div>
           </div>
         </div>
       </div>
