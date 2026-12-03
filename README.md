@@ -1,61 +1,68 @@
-# CIS4150-Accessibility-Testing
+# CIS*4150 Accessibility Testing — WCAG 2.2 Level A Testbench
 
-This template should help get you started developing with Vue 3 in Vite.
+An applied research testbench for **CIS*4150 (Software Reliability and Testing)** evaluating the effectiveness and limitations of automated web accessibility testing
 
-## Recommended IDE Setup
+## Prerequisites & Reproducibility
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+To ensure reproducible builds and verifiable test results, use the following environment:
 
-## Recommended Browser Setup
+- **Node.js**: `^22.18.0` or `>=24.12.0` (as declared in `package.json`; includes `npm`, which Playwright uses internally to start the local web server).
+- **pnpm**: Package manager used with the committed `pnpm-lock.yaml` lockfile.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### Pinned Tool & Dependency Versions (`pnpm-lock.yaml`)
 
-## Type Support for `.vue` Imports in TS
+| Package / Tool | Pinned Version | Role |
+| --- | --- | --- |
+| `vue` | `3.5.45` | Frontend UI framework |
+| `vite` | `8.3.6` | Development server and production bundler |
+| `typescript` | `6.0.3` | Static type checking |
+| `@playwright/test` | `1.65.0` | Cross-browser E2E test runner |
+| `@axe-core/playwright` / `axe-core` | `4.14.0` | Automated WCAG accessibility analysis engine |
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+---
 
-## Customize configuration
+## Setup & Installation
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+1. **Install dependencies** using the frozen lockfile so exact dependency versions are reproduced:
 
-## Project Setup
+   ```sh
+   pnpm install --frozen-lockfile
+   ```
 
-```sh
-pnpm install
-```
+2. **Install Playwright browser binaries** (Chromium, Firefox, and WebKit) before running tests for the first time:
 
-### Compile and Hot-Reload for Development
+   ```sh
+   pnpm exec playwright install
+   ```
+
+   > **Linux note:** If running on Linux without system browser libraries installed, run `pnpm exec playwright install --with-deps` instead.
+
+---
+
+## Running the Application
+
+### Development Server (Hot Reload)
+
+Start the local Vite development server (defaults to `http://localhost:5173`):
 
 ```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Running the Automated Tests
+
+Playwright is configured in `playwright.config.ts` to automatically start (or reuse) the web server before executing `e2e/accessibility.spec.ts` across three browser engines: **Chromium**, **Firefox**, and **WebKit**.
+
+### Run the Full Cross-Browser Suite (Local Mode)
 
 ```sh
-pnpm build
+pnpm test:e2e
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+### Viewing the HTML Test Report
+
+Playwright writes an HTML report to `playwright-report/` after each test run (and captures execution traces on first retry). Open the report in your browser with:
 
 ```sh
-# Install browsers for the first run
-npx playwright install
-
-# When testing on CI, must build the project first
-pnpm build
-
-# Runs the end-to-end tests
-pnpm test:e2e
-# Runs the tests only on Chromium
-pnpm test:e2e --project=chromium
-# Runs the tests of a specific file
-pnpm test:e2e tests/example.spec.ts
-# Runs the tests in debug mode
-pnpm test:e2e --debug
+pnpm exec playwright show-report
 ```
