@@ -1,5 +1,7 @@
 # CIS*4150 Accessibility Testing — WCAG 2.2 Level A Testbench
 
+GitHub: https://github.com/Jazzsw/CIS4150-Accessibility-Testing
+
 An applied research testbench for **CIS*4150 (Software Reliability and Testing)** evaluating the effectiveness and limitations of automated web accessibility testing
 
 ## Prerequisites & Reproducibility
